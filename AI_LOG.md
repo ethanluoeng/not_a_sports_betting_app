@@ -47,3 +47,9 @@ Tool: Claude Code (VS Code extension), with a custom qa-tester subagent
 - Bugs found: none. Notes: the 1240 total payout is 0.01 below the sum of the per-row payouts (rounding per row vs. on the total); POST for a nonexistent event returns 400, not 404.
 - Test rows: bet TKT-00010006 (user 1002, event 2389, B, 4.00 @ 2.211); event 2389 settled Completed, side B.
 - Verified: qa-tester re-checked only Feature 3 (19 checks: summary route 200/400/404, settle end-to-end, POST response = GET summary, double-settle refused, UI wiring). VERDICT: ALL PASS.
+
+## 2026-12-03 — Commit and push
+- Prompt: "commit and push everything"
+- Changed: first commit d691f5b on main (23 files: source, docs, .claude agent/settings, dump, load SQL, submission zip), pushed to origin (GitHub), main tracks origin/main.
+- Bugs found: none. Checked first that .env and node_modules are gitignored and that no secret files were staged.
+- Verified: git push output shows "[new branch] main -> main"; the remote was empty beforehand.
