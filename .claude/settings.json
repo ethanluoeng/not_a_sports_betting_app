@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(npm install)", "Bash(npm install *)", "Bash(npm start)", "Bash(npm run *)",
+      "Bash(node *)", "Bash(curl *)", "Bash(sleep *)", "Bash(ls *)",
+      "Bash(npx kill-port *)", "Bash(taskkill *)", "Bash(netstat *)", "Bash(tar *)"
+    ],
+    "deny": ["Read(./.env)", "Edit(./.env)", "Write(./.env)", "Bash(cat .env*)", "Bash(type .env*)"]
+  }
+}

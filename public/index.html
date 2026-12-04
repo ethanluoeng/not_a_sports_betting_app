@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Betting Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sports Betting Tracker</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="register">Register User</button>
+      <button class="tab" data-tab="bet">Place Bet</button>
+      <button class="tab" data-tab="settle">Settle Event</button>
+      <button class="tab" data-tab="leaderboard">Leaderboard</button>
+      <button class="tab" data-tab="market">Betting Market</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="banner" class="banner hidden" role="status"></div>
+
+    <!-- 1. Register User -->
+    <section id="tab-register" class="panel">
+      <h2>Register User</h2>
+      <form id="register-form" class="card" novalidate>
+        <div class="grid">
+          <label>First name <input name="firstName" maxlength="50" required></label>
+          <label>Last name <input name="lastName" maxlength="50" required></label>
+          <label>Phone number <input name="phone" maxlength="20" placeholder="e.g. 519-555-0123" required></label>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+
+      <h3>Look up user by ID</h3>
+      <form id="lookup-form" class="card inline" novalidate>
+        <label>User ID <input name="userID" type="number" min="1" step="1" required></label>
+        <button type="submit">Look up</button>
+      </form>
+      <div id="lookup-result"></div>
+    </section>
+
+    <!-- 2. Place Bet -->
+    <section id="tab-bet" class="panel hidden">
+      <h2>Place Bet</h2>
+      <form id="bet-form" class="card" novalidate>
+        <div class="grid">
+          <label>User ID <input name="userID" type="number" min="1" step="1" required></label>
+          <label>Search Scheduled events <input id="bet-event-search" type="search" placeholder="Type part of an event name"></label>
+          <label class="wide">Event <select name="eventID" id="bet-event" required></select></label>
+          <fieldset>
+            <legend>Picked side</legend>
+            <label class="radio"><input type="radio" name="pickedSide" value="A"> A</label>
+            <label class="radio"><input type="radio" name="pickedSide" value="B"> B</label>
+          </fieldset>
+          <label>Stake ($) <input name="stake" type="number" min="0.01" step="0.01" required></label>
+        </div>
+        <p class="hint">Odds are set by the server from the event's current odds for your side.</p>
+        <button type="submit">Place bet</button>
+      </form>
+      <div id="bet-history"></div>
+    </section>
+
+    <!-- 3. Settle Event -->
+    <section id="tab-settle" class="panel hidden">
+      <h2>Settle Event</h2>
+      <form id="settle-form" class="card" novalidate>
+        <div class="grid">
+          <label>Search Scheduled events <input id="settle-event-search" type="search" placeholder="Type part of an event name"></label>
+          <label class="wide">Event <select name="eventID" id="settle-event" required></select></label>
+          <fieldset>
+            <legend>Winning side</legend>
+            <label class="radio"><input type="radio" name="winningSide" value="A"> A</label>
+            <label class="radio"><input type="radio" name="winningSide" value="B"> B</label>
+          </fieldset>
+        </div>
+        <p class="hint">Settling can't be undone: the event becomes Completed.</p>
+        <button type="submit">Settle event</button>
+      </form>
+
+      <h3>View settlement by event ID</h3>
+      <form id="summary-form" class="card inline" novalidate>
+        <label>Event ID <input name="eventID" type="number" min="1" step="1" required></label>
+        <button type="submit">View settlement</button>
+      </form>
+      <div id="settle-result"></div>
+    </section>
+
+    <!-- 4. Leaderboard -->
+    <section id="tab-leaderboard" class="panel hidden">
+      <h2>User Leaderboard</h2>
+      <form id="leaderboard-form" class="card" novalidate>
+        <div class="grid">
+          <label>Minimum bets <input name="minBets" type="number" min="1" step="1" value="1" required></label>
+          <label>Sort by
+            <select name="sort">
+              <option value="profit">Net profit</option>
+              <option value="staked">Total staked</option>
+              <option value="winpct">Win %</option>
+            </select>
+          </label>
+          <label>Top N <input name="limit" type="number" min="1" max="100" step="1" value="25" required></label>
+        </div>
+        <button type="submit">Show leaderboard</button>
+      </form>
+      <div id="leaderboard-result"></div>
+    </section>
+
+    <!-- 5. Betting Market -->
+    <section id="tab-market" class="panel hidden">
+      <h2>Event Betting Market</h2>
+      <form id="market-form" class="card" novalidate>
+        <div class="grid">
+          <label>Status
+            <select name="status">
+              <option>All</option>
+              <option>Scheduled</option>
+              <option>Completed</option>
+            </select>
+          </label>
+          <label>Event name contains <input name="search" type="search" maxlength="150"></label>
+        </div>
+        <button type="submit">Show market</button>
+      </form>
+      <div id="market-result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
